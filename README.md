@@ -467,7 +467,7 @@ docker compose exec -T web python -m pytest tests/unit/ tests/integration/ -v
 docker compose exec -T web python -m pytest tests/e2e/ -v
 ```
 
-The tests cover valid registration and login, incorrect credentials, client-side form validation, and JWT creation and verification.
+The tests cover valid registration and login, an existing user's incorrect password (401), an invalid email address, a short password, successful JWT access to `GET /users/me`, and JWT creation and verification.
 
 ### JWT Configuration
 
@@ -480,6 +480,16 @@ https://hub.docker.com/r/sb2786/601_module9
 ```bash
 docker pull sb2786/601_module9:module13
 ```
+
+The `module13` tag points to the latest successful deployment. GitHub Actions also publishes a commit-specific tag for every successful push. For example, workflow #34 deployed this exact image tag:
+
+```bash
+docker pull sb2786/601_module9:6e447b51901dda98b64147d5e010b23c2dfcf280
+```
+
+Workflow #34: https://github.com/sbouarif/python-web-module9/actions/runs/46701761379
+
+For the final submission, use the latest successful Module 13 workflow and its commit SHA to identify the corresponding Docker Hub image.
 
 ### GitHub
 
