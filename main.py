@@ -1,6 +1,7 @@
 # main.py
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from app.db.database import engine
 from app.models.user import Base
 from app.models.calculation import Calculation
@@ -19,6 +20,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 app.include_router(users_router)
 app.include_router(calculations_router)
@@ -79,6 +81,16 @@ async def read_root(request: Request):
     Serve the index.html template.
     """
     return templates.TemplateResponse(request, "index.html")
+
+@app.get("/login")
+def login_page(request: Request):
+    return templates.TemplateResponse(request, "login.html")
+
+
+@app.get("/register")
+def register_page(request: Request):
+    return templates.TemplateResponse(request, "register.html")
+
 
 @app.post("/add", response_model=OperationResponse, responses={400: {"model": ErrorResponse}})
 async def add_route(operation: OperationRequest):
