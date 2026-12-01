@@ -84,7 +84,9 @@ def test_invalid_calculation_not_saved(db_session):
     """Verify invalid calculation data is rejected before insertion."""
     from pydantic import ValidationError
 
+    count_before = db_session.query(Calculation).count()
+
     with pytest.raises(ValidationError):
         CalculationCreate(a=10, b=0, type="Divide")
 
-    assert db_session.query(Calculation).count() == 0
+    assert db_session.query(Calculation).count() == count_before
