@@ -442,3 +442,45 @@ docker pull sb2786/601_module9:module12
 ### GitHub Repository
 
 https://github.com/sbouarif/python-web-module9/tree/module12
+
+
+## Module 13: JWT Login and Registration
+
+This module adds JWT login to the existing user routes and creates simple registration and login pages using HTML, CSS, and JavaScript. No new calculation BREAD features were added for this module.
+
+### Run Locally
+
+Start Docker Desktop, then run:
+
+```bash
+docker compose up -d --build
+```
+
+Open the registration page at http://localhost:8000/register and the login page at http://localhost:8000/login.
+
+Registration checks the username, email, and password, then stores the new user with a hashed password. Login verifies the password and returns a JWT access token valid for 30 minutes. The browser stores the token for the current tab's session.
+
+### Testing
+
+```bash
+docker compose exec -T web python -m pytest tests/unit/ tests/integration/ -v
+docker compose exec -T web python -m pytest tests/e2e/ -v
+```
+
+The tests cover valid registration and login, incorrect credentials, client-side form validation, and JWT creation and verification.
+
+### JWT Configuration
+
+The Docker Compose setup uses a development-only JWT secret. For a real deployment, set a private `JWT_SECRET_KEY` environment variable to a long random value. Do not commit production secrets to GitHub.
+
+### Docker Hub
+
+https://hub.docker.com/r/sb2786/601_module9
+
+```bash
+docker pull sb2786/601_module9:module13
+```
+
+### GitHub
+
+https://github.com/sbouarif/python-web-module9/tree/module13
