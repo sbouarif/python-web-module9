@@ -458,7 +458,7 @@ docker compose up -d --build
 
 Open the registration page at http://localhost:8000/register and the login page at http://localhost:8000/login.
 
-Registration checks the username, email, and password, then stores the new user with a hashed password. Login verifies the password and returns a JWT access token valid for 30 minutes. The browser stores the token for the current tab's session.
+Registration checks the username, email, and password, then stores the new user with a hashed password. Login accepts a username or email, verifies the password, and returns a JWT access token valid for 30 minutes. The browser stores the token for the current tab's session and uses it to request `GET /users/me` with a Bearer authorization header.
 
 ### Testing
 
