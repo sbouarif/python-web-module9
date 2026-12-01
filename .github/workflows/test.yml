@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: postgresql+psycopg2://user:password@localhost:5432/myappdb
-      JWT_SECRET_KEY: ci-test-secret-for-module13
+      JWT_SECRET_KEY: ci-test-secret-for-module13-at-least-32-bytes
     services:
       postgres:
         image: postgres:latest
