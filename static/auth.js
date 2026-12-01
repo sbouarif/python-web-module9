@@ -40,7 +40,15 @@ form.addEventListener("submit", async (event) => {
             message.textContent = "Registration successful! You can now log in.";
         } else {
             sessionStorage.setItem("access_token", result.access_token);
-            message.textContent = "Login successful!";
+            const profileResponse = await fetch("/users/me", {
+                headers: { "Authorization": "Bearer " + result.access_token }
+            });
+            if (profileResponse.ok) {
+                message.textContent = "Login successful!";
+            } else {
+                sessionStorage.removeItem("access_token");
+                message.textContent = "Login could not be verified.";
+            }
         }
     } catch (error) {
         message.textContent = "Could not connect to the server.";
