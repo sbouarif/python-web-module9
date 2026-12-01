@@ -130,3 +130,35 @@ def test_invalid_update(client):
         "a": 10, "b": 0, "type": "Divide",
     }).status_code == 400
     assert client.get(f"/calculations/{calculation_id}").json()["result"] == 5
+
+
+def test_jwt_authenticated_request(client):
+    name = uuid.uuid4().hex[:10]
+    email = f"{name}@example.com"
+    registered = client.post("/users/register", json={
+        "username": f"student_{name}",
+        "email": email,
+        "password": "SecurePass123!",
+    })
+    assert registered.status_code == 201
+
+    login = client.post("/users/login", json={
+        "username": email,
+        "password": "SecurePass123!",
+    })
+    assert login.status_code == 200
+    token = login.json()["access_token"]
+
+    profile = client.get("/users/me", headers={
+        "Authorization": f"Bearer {token}",
+    })
+    assert profile.status_code == 200
+    assert profile.json()["email"] == email
+    assert "password_hash" not in profile.json()
+
+
+def test_protected_route_rejects_invalid_token(client):
+    assert client.get("/users/me").status_code == 401
+    assert client.get("/users/me", headers={
+        "Authorization": "Bearer invalid.token",
+    }).status_code == 401
