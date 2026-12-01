@@ -46,7 +46,8 @@ def test_register_and_login(client):
         "password": data["password"],
     })
     assert response.status_code == 200
-    assert response.json()["message"] == "Login successful"
+    assert response.json()["token_type"] == "bearer"
+    assert response.json()["access_token"]
 
     response = client.post("/users/login", json={
         "username": data["username"],
