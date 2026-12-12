@@ -2,9 +2,7 @@
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
-from app.db.database import engine
-from app.models.user import Base
-from app.models.calculation import Calculation
+from app.db.migrate import prepare_database
 from app.routes.users import router as users_router
 from app.routes.calculations import router as calculations_router
 from fastapi.responses import JSONResponse
@@ -28,7 +26,7 @@ app.include_router(calculations_router)
 
 @app.on_event("startup")
 def create_tables():
-    Base.metadata.create_all(bind=engine)
+    prepare_database()
 
 @app.get("/health")
 def health_check():
@@ -90,6 +88,11 @@ def login_page(request: Request):
 @app.get("/register")
 def register_page(request: Request):
     return templates.TemplateResponse(request, "register.html")
+
+
+@app.get("/calculations-page")
+def calculations_page(request: Request):
+    return templates.TemplateResponse(request, "calculations.html")
 
 
 @app.post("/add", response_model=OperationResponse, responses={400: {"model": ErrorResponse}})
