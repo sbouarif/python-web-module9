@@ -4,7 +4,10 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.core.jwt import create_access_token
+from app.core.security import hash_password
 from app.db.database import engine, get_db
+from app.models.user import User
 from main import app
 
 
@@ -19,7 +22,17 @@ def client():
 
         app.dependency_overrides[get_db] = test_db
         try:
+            test_user = User(
+                username="test_" + uuid.uuid4().hex[:10],
+                email=uuid.uuid4().hex[:10] + "@example.com",
+                password_hash=hash_password("TestPass123!"),
+            )
+            session.add(test_user)
+            session.flush()
             with TestClient(app) as test_client:
+                test_client.headers["Authorization"] = (
+                    "Bearer " + create_access_token(test_user.id)
+                )
                 yield test_client
         finally:
             app.dependency_overrides.clear()
@@ -158,7 +171,9 @@ def test_jwt_authenticated_request(client):
 
 
 def test_protected_route_rejects_invalid_token(client):
-    assert client.get("/users/me").status_code == 401
+    assert client.get("/users/me", headers={
+        "Authorization": "",
+    }).status_code == 401
     assert client.get("/users/me", headers={
         "Authorization": "Bearer invalid.token",
     }).status_code == 401
