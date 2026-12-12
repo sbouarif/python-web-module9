@@ -38,3 +38,26 @@ button {
 
 #message { min-height: 20px; }
 a { color: #245caa; }
+
+.calculations-box {
+    background: white;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.calculations-box button {
+    width: auto;
+    margin: 8px 4px 8px 0;
+}
+
+.calculations-box select {
+    display: block;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+.calculations-box li {
+    margin: 8px 0;
+}
