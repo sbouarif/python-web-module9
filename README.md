@@ -494,3 +494,64 @@ For the final submission, use the latest successful Module 13 workflow and its c
 ### GitHub
 
 https://github.com/sbouarif/python-web-module9/tree/module13
+
+
+## Module 14: User-Specific Calculation BREAD
+
+Module 14 adds a calculation page for browsing, reading, editing, adding, and deleting saved calculations. All calculation API routes require a JWT and only return records that belong to the logged-in user.
+
+### Run the Application
+
+Start Docker Desktop and run:
+
+```bash
+docker compose up -d --build
+```
+
+Open http://localhost:8000/register to create an account, then log in at http://localhost:8000/login. Open http://localhost:8000/calculations-page to manage your calculations.
+
+The calculation form checks numeric inputs and prevents division by zero. The server also validates these values through Pydantic.
+
+### Database
+
+The Calculation model now stores a `user_id` linked to the User table. Startup checks the existing calculations table and adds this column if it is missing. Earlier calculation rows remain in the database without an assigned user; they are not displayed in user-specific history. New calculations are assigned to the logged-in user.
+
+### Additional Feature: Calculation Summary
+
+The calculation page shows a summary with the total number of saved calculations and counts for each operation. The data comes from `GET /calculations/summary` and only includes the current user's records.
+
+### Run Tests
+
+```bash
+docker compose exec -T web python -m pytest tests/unit/ tests/integration/ -v
+docker compose exec -T web python -m pytest tests/e2e/ -v
+```
+
+Focused Module 14 tests:
+
+```bash
+docker compose exec -T web python -m pytest tests/unit/test_summary.py tests/integration/test_module14_routes.py -v
+docker compose exec -T web python -m pytest tests/e2e/test_module14.py -v
+```
+
+The integration tests verify that users cannot view, update, or delete other users' calculations (404). The E2E tests verify successful BREAD operations, division-by-zero validation, and redirection to login when unauthenticated.
+
+Stop the containers with:
+
+```bash
+docker compose down
+```
+
+### Docker Hub
+
+Repository: https://hub.docker.com/r/sb2786/601_module9
+
+```bash
+docker pull sb2786/601_module9:module14
+```
+
+GitHub Actions also publishes a commit-specific image tag, which can be matched to the successful workflow run.
+
+### GitHub Repository
+
+https://github.com/sbouarif/python-web-module9/tree/module14
