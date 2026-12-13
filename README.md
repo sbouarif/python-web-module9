@@ -623,6 +623,16 @@ docker pull sb2786/601_module9:final-project
 
 The workflow also publishes an image tag using the full Git commit SHA. The commit-specific tag matches the code tested in that workflow.
 
+Verified deployment example (GitHub Actions workflow #41, all jobs passed):
+
+```bash
+docker pull sb2786/601_module9:caff2514d3de0fc0494e5fd9c2d56c02ab868913
+```
+
+Workflow: https://github.com/sbouarif/python-web-module9/actions/runs/49133593160
+
+This identifies the exact application image from workflow #41. Later README-only updates do not change the Power functionality; use the newest successful workflow if submitting a newer commit.
+
 ### GitHub Repository
 
 https://github.com/sbouarif/python-web-module9/tree/final-project
