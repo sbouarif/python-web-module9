@@ -555,3 +555,74 @@ GitHub Actions also publishes a commit-specific image tag, which can be matched 
 ### GitHub Repository
 
 https://github.com/sbouarif/python-web-module9/tree/module14
+
+
+## Final Project: Power Calculations
+
+The final project builds on Module 14 by adding **Power (exponentiation)** as a fifth operation. Users can calculate a number raised to a power, save it to their own history, edit it, read it, and delete it. The Calculation Summary now also counts Power operations.
+
+### Main Features
+
+- User registration and login with hashed passwords and JWT authentication.
+- User-specific calculation history with all five BREAD operations.
+- Add, Subtract, Multiply, Divide, and the new Power calculation.
+- Calculation Summary showing totals for each operation.
+- Pydantic validation and front-end checks for invalid inputs.
+- PostgreSQL storage through SQLAlchemy.
+
+For Power, the first number is the base and the second is the exponent. For example, `2` raised to `3` gives `8`. Inputs such as `0` raised to `-1` and negative bases with fractional exponents are rejected. Overflowing results are also rejected.
+
+### Run the Application
+
+Open Docker Desktop, then run:
+
+```bash
+docker compose up -d --build
+```
+
+Register at http://localhost:8000/register, log in at http://localhost:8000/login, and open http://localhost:8000/calculations-page. Select **Power** from the Operation dropdown to use the new feature.
+
+Use `docker compose down` to stop the containers.
+
+### Run Tests
+
+Run all unit and integration tests:
+
+```bash
+docker compose exec -T web python -m pytest tests/unit/ tests/integration/ -v
+```
+
+Run all Playwright browser tests:
+
+```bash
+docker compose exec -T web python -m pytest tests/e2e/ -v
+```
+
+Run the focused final-project tests:
+
+```bash
+docker compose exec -T web python -m pytest tests/unit/test_power.py tests/integration/test_final_feature.py -v
+docker compose exec -T web python -m pytest tests/e2e/test_final_feature.py -v
+```
+
+The unit tests check valid powers, fractional and negative exponents, invalid inputs, and overflow. Integration tests check that Power calculations are saved and updated in PostgreSQL and that invalid calculations are not stored. Playwright tests verify the full Power workflow in the browser, including an invalid-input message.
+
+### Database and Security
+
+Power uses the existing Calculation table and does not require a database schema change or an Alembic migration. Saved records belong to the logged-in user, and the FastAPI calculation routes check JWT authentication and record ownership.
+
+### CI/CD and Docker Hub
+
+GitHub Actions runs the tests with PostgreSQL, scans the Docker image, and pushes the image to Docker Hub if all jobs succeed.
+
+Docker Hub repository: https://hub.docker.com/r/sb2786/601_module9
+
+```bash
+docker pull sb2786/601_module9:final-project
+```
+
+The workflow also publishes an image tag using the full Git commit SHA. The commit-specific tag matches the code tested in that workflow.
+
+### GitHub Repository
+
+https://github.com/sbouarif/python-web-module9/tree/final-project
