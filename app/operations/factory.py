@@ -16,10 +16,14 @@ class CalculationFactory:
             CalculationType.SUBTRACT: lambda a, b: a - b,
             CalculationType.MULTIPLY: lambda a, b: a * b,
             CalculationType.DIVIDE: lambda a, b: a / b,
+            CalculationType.POWER: lambda a, b: a ** b,
         }
 
         operation = operations[data.type]
-        result = operation(data.a, data.b)
+        try:
+            result = operation(data.a, data.b)
+        except (OverflowError, ZeroDivisionError) as error:
+            raise ValueError("Calculation result is invalid.") from error
 
         if not isfinite(result):
             raise ValueError("Calculation result must be finite.")
