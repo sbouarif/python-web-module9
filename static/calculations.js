@@ -43,6 +43,12 @@ function formData(first, second, operation) {
     if (type === "Divide" && b === 0) {
         throw new Error("Cannot divide by zero.");
     }
+    if (type === "Power" && a === 0 && b < 0) {
+        throw new Error("Cannot raise zero to a negative power.");
+    }
+    if (type === "Power" && a < 0 && !Number.isInteger(b)) {
+        throw new Error("Negative bases require a whole-number exponent.");
+    }
     return { a, b, type };
 }
 
@@ -72,7 +78,8 @@ async function browse() {
         " | Add: " + stats.operations.Add +
         " | Subtract: " + stats.operations.Sub +
         " | Multiply: " + stats.operations.Multiply +
-        " | Divide: " + stats.operations.Divide;
+        " | Divide: " + stats.operations.Divide +
+        " | Power: " + stats.operations.Power;
 }
 
 async function readCalculation(id) {
