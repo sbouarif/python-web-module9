@@ -28,7 +28,7 @@ def test_calculation_operations(operation, a, b, expected):
     "invalid_data",
     [
         {"a": 10, "b": 0, "type": "Divide"},
-        {"a": 10, "b": 5, "type": "Power"},
+        {"a": 10, "b": 5, "type": "Square"},
         {"a": "hello", "b": 5, "type": "Add"},
         {"a": 10, "b": 5, "type": "addition"},
         {"a": float("inf"), "b": 5, "type": "Add"},
