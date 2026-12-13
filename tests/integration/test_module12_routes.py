@@ -118,7 +118,7 @@ def test_calculation_bread(client):
 
 @pytest.mark.parametrize("invalid", [
     {"a": 10, "b": 0, "type": "Divide"},
-    {"a": 10, "b": 5, "type": "Power"},
+    {"a": 10, "b": 5, "type": "Square"},
     {"a": "wrong", "b": 5, "type": "Add"},
 ])
 def test_invalid_calculation(client, invalid):
