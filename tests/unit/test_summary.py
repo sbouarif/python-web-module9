@@ -11,7 +11,7 @@ def test_summary_counts_operations():
     ]
     assert calculation_summary(calculations) == {
         "total": 3,
-        "operations": {"Add": 2, "Sub": 0, "Multiply": 0, "Divide": 1},
+        "operations": {"Add": 2, "Sub": 0, "Multiply": 0, "Divide": 1, "Power": 0},
     }
 
 
