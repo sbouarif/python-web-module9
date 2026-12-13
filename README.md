@@ -636,3 +636,10 @@ This identifies the exact application image from workflow #41. Later README-only
 ### GitHub Repository
 
 https://github.com/sbouarif/python-web-module9/tree/final-project
+
+
+### Final Project Reflection
+
+The final project was a revision to the calculator application which we had all previously worked on during the course of the semester. Rather than just developing a completely new application from scratch, I chose to expand functionality to the calculator by implementing an additional feature, exponentiation, and improve the calculator’s appearance to make it more visually appealing. Implementing exponentiation has provided me another invaluable lesson - the need to implement input validation, as any base value of a negative number raised to any power is undefined, as well as any outcome that exceeds the capacity of an int.
+
+After implementing the Power functionality, I had to update some of my previous tests to reflect Power as a valid operation instead of just an unsupported one. During development of the final project I ran 86 unit and integration tests as well as 13 Playwright tests to ensure that the application functions correctly after adding new functionality (exponents), and this didn’t interfere with existing BREAD operations and user authentication. Overall, I learned a lot about how everything in a web application fits together and enjoyed refining my calculator app, even just tweaking little pieces here and there.
