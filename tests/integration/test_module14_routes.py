@@ -57,5 +57,5 @@ def test_invalid_and_unauthorized_calculations(client):
         "a": 10, "b": 0, "type": "Divide",
     }).status_code == 400
     assert client.post("/calculations", headers=headers, json={
-        "a": 10, "b": 2, "type": "Power",
+        "a": 10, "b": 2, "type": "Square",
     }).status_code == 400
