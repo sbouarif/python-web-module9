@@ -1,9 +1,9 @@
 name: CI/CD
 on:
   push:
-    branches: [ main, module11, module12, module13, module14 ]
+    branches: [ main, module11, module12, module13, module14, final-project ]
   pull_request:
-    branches: [ main, module11, module12, module13, module14 ]
+    branches: [ main, module11, module12, module13, module14, final-project ]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -83,7 +83,7 @@ jobs:
           severity: 'CRITICAL,HIGH'
   deploy:
     needs: security
-    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/module11' || github.ref == 'refs/heads/module12' || github.ref == 'refs/heads/module13' || github.ref == 'refs/heads/module14' }}
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/module11' || github.ref == 'refs/heads/module12' || github.ref == 'refs/heads/module13' || github.ref == 'refs/heads/module14' || github.ref == 'refs/heads/final-project' }}
     runs-on: ubuntu-latest
     environment: production
     steps:
